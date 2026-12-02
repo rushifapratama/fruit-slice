@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍉</text></svg>">
+<title>Fruit Slice Frenzy</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #1d2b53; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font-family: system-ui, -apple-system, sans-serif; }
+  #wrap { position: relative; height: 100vh; aspect-ratio: 9 / 16; max-width: 100vw; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: rgba(20, 12, 40, 0.72); color: #fff; cursor: pointer;
+    padding: 24px; box-sizing: border-box;
+  }
+  .overlay.hidden { display: none; }
+  .overlay h1 { font-size: 64px; margin: 0 0 8px; line-height: 1.05; text-shadow: 0 4px 0 rgba(0,0,0,.35); }
+  .overlay h1 .melon { font-size: 76px; }
+  .overlay p { font-size: 24px; margin: 8px 0; opacity: .95; }
+  .overlay .big { font-size: 30px; font-weight: 700; color: #ffe14d; }
+  .overlay .tap { margin-top: 28px; font-size: 26px; font-weight: 700;
+    background: #ff5a7a; padding: 16px 34px; border-radius: 999px;
+    box-shadow: 0 6px 0 #b81f45; animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .score-line { font-size: 40px; font-weight: 800; margin: 6px 0; }
+  .score-line span { color: #ffe14d; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="start-screen" class="overlay">
+    <h1><span class="melon">🍉</span><br>FRUIT SLICE<br>FRENZY</h1>
+    <p>Drag across the fruit to slice it.<br>Dodge the bombs. 60 seconds.</p>
+    <p class="big">Slice 3+ in one swipe for a combo!</p>
+    <div class="tap">▶ TAP TO PLAY</div>
+  </div>
+  <div id="game-over" class="overlay hidden">
+    <h1>TIME'S UP!</h1>
+    <p class="score-line">Score: <span id="final-score">0</span></p>
+    <p class="score-line">Best: <span id="best-score">0</span></p>
+    <div class="tap">↻ PLAY AGAIN</div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
